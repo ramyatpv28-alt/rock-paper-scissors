@@ -6,15 +6,9 @@ function getComputerChoice() {
   return choices[Math.floor(Math.random() * 3)];
 }
 
-function getHumanChoice() {
-  return prompt("Rock, paper, or scissors?");
-}
-
 function playRound(humanChoice, computerChoice) {
-  humanChoice = humanChoice.toLowerCase();
-
   if (humanChoice === computerChoice) {
-    return "It's a tie!";
+    return `It's a tie! You both chose ${humanChoice}`;
   }
 
   const humanWins =
@@ -30,16 +24,9 @@ function playRound(humanChoice, computerChoice) {
   return `You lose! ${computerChoice} beats ${humanChoice}`;
 }
 
-function playGame() {
-  for (let i = 0; i < 3; i++) {
-    const humanChoice=getHumanChoice();
-    if(humanChoice===null)return"Game cancelled.";
-    console.log(playRound(getHumanChoice(), getComputerChoice()));
-    console.log('score: You${humanScore},computer ${computerScore}');
-  }
-
-  if (humanScore > computerScore) return "You win the game!";
-  if (computerScore > humanScore) return "You lose the game!";
-  return "It's a tie!";
+function play(humanChoice) {
+  document.getElementById("result").textContent =
+    playRound(humanChoice, getComputerChoice());
+  document.getElementById("score").textContent =
+    `You ${humanScore}, Computer ${computerScore}`;
 }
-console.log(playGame());
