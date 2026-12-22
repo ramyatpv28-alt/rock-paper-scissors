@@ -32,10 +32,14 @@ function playRound(humanChoice, computerChoice) {
 
 function playGame() {
   for (let i = 0; i < 3; i++) {
-    playRound(getHumanChoice(), getComputerChoice());
+    const humanChoice=getHumanChoice();
+    if(humanChoice===null)return"Game cancelled.";
+    console.log(playRound(getHumanChoice(), getComputerChoice()));
+    console.log('score: You${humanScore},computer ${computerScore}');
   }
 
   if (humanScore > computerScore) return "You win the game!";
   if (computerScore > humanScore) return "You lose the game!";
   return "It's a tie!";
 }
+console.log(playGame());
